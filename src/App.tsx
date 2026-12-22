@@ -24,7 +24,7 @@ function App() {
 
     const loadLeetCodeStats = async () => {
       try {
-        const response = await fetch("/api/leetcode", {
+        const response = await fetch("https://leetcode-api-pied.vercel.app/user/MADHAVSHARMA_2007", {
           headers: { Accept: "application/json" },
           signal: controller.signal,
         })
