@@ -18,10 +18,12 @@ const helixProjects: HelixProject[] = [
   {
     src: projectArtwork("VIDHYA SARTHI", "STUDY NOTES · GEMINI AI · FIREBASE", "#202a24", "#c4f36b", 0),
     title: "Vidhya Sarthi · Upcoming",
+    href: "https://vidhya-sarthi.vercel.app",
   },
   {
     src: projectArtwork("AGENTFORGE", "AI CHATBOTS · RAG · NEXT.JS", "#252431", "#b8a7ff", 1),
     title: "AgentForge · Upcoming",
+    href: "https://agent-forge-navy-six.vercel.app",
   },
   ...Array.from({ length: 4 }, (_, offset) => {
     const index = offset + 2
@@ -291,7 +293,12 @@ function App() {
                     <p className="eyebrow">{project.status}</p>
                     <h3>
                       {project.liveUrl ? (
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        <a
+                          className="project-card-link"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           {project.title}
                         </a>
                       ) : (

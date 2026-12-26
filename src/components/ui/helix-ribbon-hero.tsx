@@ -6,6 +6,7 @@ import portraitAsset from "../../../images/madhav.jpeg"
 export type HelixProject = {
   src: string
   title: string
+  href?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -138,7 +139,10 @@ const CSS = `
 .hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}
-.hrh-card{position:absolute;left:0;top:0;opacity:0}
+.hrh-card{position:absolute;left:0;top:0;opacity:0;color:inherit;text-decoration:none}
+a.hrh-card{cursor:pointer}
+a.hrh-card:hover .hrh-cap{color:#c4f36b}
+a.hrh-card:hover .hrh-card-img{outline:1px solid rgba(196,243,107,.55)}
 .hrh-card-img{position:relative;overflow:hidden;background:#202a24}
 .hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .hrh-cap{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}
@@ -235,7 +239,7 @@ export default function HelixRibbonHero({
     }
 
     const slices = Array.from(screw.children) as HTMLDivElement[]
-    const cards = Array.from(grid.children) as HTMLDivElement[]
+    const cards = Array.from(grid.children) as HTMLElement[]
     const n = ribbon.length
     const S = HELIX.slices
     const layoutState = {
@@ -339,8 +343,10 @@ export default function HelixRibbonHero({
         const t = calm ? seg(progress, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(progress, i)
         if (t <= 0) {
           element.style.opacity = "0"
+          element.style.pointerEvents = "none"
           continue
         }
+        element.style.pointerEvents = t > 0.5 && element.tagName === "A" ? "auto" : "none"
         const image = element.firstElementChild as HTMLElement
         const caption = element.lastElementChild as HTMLElement
         if (calm) {
@@ -611,17 +617,35 @@ export default function HelixRibbonHero({
         </div>
 
         <div ref={gridRef} className="hrh-grid">
-          {tiles.map((project, index) => (
-            <div key={project.title} className="hrh-card">
-              <div className="hrh-card-img">
-                <img src={project.src} alt={project.title} width={720} height={480} loading="lazy" draggable={false} />
+          {tiles.map((project, index) => {
+            const content = (
+              <>
+                <div className="hrh-card-img">
+                  <img src={project.src} alt={project.title} width={720} height={480} loading="lazy" draggable={false} />
+                </div>
+                <div className="hrh-cap" style={{ opacity: 0 }}>
+                  <span>{project.title}</span>
+                  <span>{index + 1}/{tiles.length}</span>
+                </div>
+              </>
+            )
+            return project.href ? (
+              <a
+                key={project.title}
+                className="hrh-card"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title}`}
+              >
+                {content}
+              </a>
+            ) : (
+              <div key={project.title} className="hrh-card">
+                {content}
               </div>
-              <div className="hrh-cap" style={{ opacity: 0 }}>
-                <span>{project.title}</span>
-                <span>{index + 1}/{tiles.length}</span>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
 
         <div ref={footRef} className="hrh-foot">

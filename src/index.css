@@ -639,6 +639,7 @@ h3 {
 }
 
 .project-card {
+    position: relative;
     display: grid;
     grid-template-columns: 90px 1fr 40px;
     gap: 20px;
@@ -647,6 +648,12 @@ h3 {
     border: 1px solid var(--line);
     background: var(--surface);
     transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.project-card-link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
 }
 
 .project-card:hover {
@@ -659,6 +666,8 @@ h3 {
 }
 
 .project-links {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 18px;
