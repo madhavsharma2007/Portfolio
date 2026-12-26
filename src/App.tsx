@@ -3,11 +3,83 @@ import githubIcon from "../images/github logo.png"
 import gmailIcon from "../images/google  gmail.png"
 import leetCodeIcon from "../images/leetcode.png"
 import linkedInIcon from "../images/linked in.png"
-import HelixRibbonHero from "@/components/ui/helix-ribbon-hero"
+import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero"
 
 const email = "mailto:madhavsharma28812@gmail.com"
 const github = "https://github.com/madhavsharma2007"
 const leetCode = "https://leetcode.com/in/MADHAVSHARMA_2007"
+
+function projectArtwork(label: string, subtitle: string, background: string, accent: string, index: number) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480"><rect width="720" height="480" fill="${background}"/><path d="M-50 390 260 40l180 210 135-150 235 270" fill="none" stroke="${accent}" stroke-opacity=".62" stroke-width="2"/><circle cx="${160 + index * 64}" cy="${145 + index * 28}" r="${62 + index * 5}" fill="none" stroke="${accent}" stroke-opacity=".28" stroke-width="2"/><path d="M0 400h720M0 420h720" stroke="${accent}" stroke-opacity=".15"/><text x="42" y="340" fill="#f1f3eb" font-family="Arial,sans-serif" font-size="44" font-weight="700">${label}</text><text x="42" y="378" fill="${accent}" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">${subtitle}</text><text x="42" y="445" fill="${accent}" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">PROJECT ${String(index + 1).padStart(2, "0")} · UPCOMING</text></svg>`
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}
+
+const helixProjects: HelixProject[] = [
+  {
+    src: projectArtwork("VIDHYA SARTHI", "STUDY NOTES · GEMINI AI · FIREBASE", "#202a24", "#c4f36b", 0),
+    title: "Vidhya Sarthi · Upcoming",
+  },
+  {
+    src: projectArtwork("AGENTFORGE", "AI CHATBOTS · RAG · NEXT.JS", "#252431", "#b8a7ff", 1),
+    title: "AgentForge · Upcoming",
+  },
+  ...Array.from({ length: 4 }, (_, offset) => {
+    const index = offset + 2
+    const palettes = [
+      ["#1d2a35", "#79d7ff"],
+      ["#30231f", "#ffb17a"],
+      ["#242d2b", "#8ce0bb"],
+      ["#2e252c", "#ff9fc9"],
+    ]
+    const [background, accent] = palettes[offset]
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480"><rect width="720" height="480" fill="${background}"/><path d="M-50 390 260 40l180 210 135-150 235 270" fill="none" stroke="${accent}" stroke-opacity=".62" stroke-width="2"/><circle cx="${160 + index * 64}" cy="${145 + index * 28}" r="${62 + index * 5}" fill="none" stroke="${accent}" stroke-opacity=".28" stroke-width="2"/><path d="M0 400h720M0 420h720" stroke="${accent}" stroke-opacity=".15"/><text x="42" y="445" fill="${accent}" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">PROJECT ${String(index + 1).padStart(2, "0")} · IN PROGRESS</text></svg>`
+    return {
+      src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+      title: `Project ${String(index + 1).padStart(2, "0")} · Coming soon`,
+    }
+  }),
+]
+
+type ProjectItem = {
+  number: string
+  status: string
+  title: string
+  description: string
+  tags: string[]
+  liveUrl?: string
+  repoUrl?: string
+}
+
+const projects: ProjectItem[] = [
+  {
+    number: "01",
+    status: "UPCOMING PROJECT",
+    title: "Vidhya Sarthi",
+    description:
+      "A browser-based study notes app with local storage, folders, favorites, search, activity tracking, JSON backups, Gemini AI assistance, and optional Firebase Google sign-in.",
+    tags: ["JavaScript", "Firebase", "Gemini AI"],
+    liveUrl: "https://vidhya-sarthi.vercel.app",
+    repoUrl: "https://github.com/madhavsharma2007/vidhya-sarthi",
+  },
+  {
+    number: "02",
+    status: "UPCOMING PROJECT",
+    title: "AgentForge",
+    description:
+      "Build, train, and deploy custom AI chatbots with Master AI, private pgvector RAG knowledge bases, multilingual voice chat, lead capture, analytics, and one-click embedding via website widget, public link, or Telegram.",
+    tags: ["Next.js 14", "TypeScript", "Firebase Auth", "Supabase pgvector", "Gemini AI"],
+    liveUrl: "https://agent-forge-navy-six.vercel.app",
+    repoUrl: "https://github.com/madhavsharma2007/AgentForge",
+  },
+  {
+    number: "03",
+    status: "CURRENTLY BUILDING",
+    title: "Foundations in motion",
+    description:
+      "I’m working on foundational backend applications in Java and Python. More projects will appear here as they’re ready to share.",
+    tags: ["Java", "Python", "Backend"],
+  },
+]
 
 type LeetCodeStats = {
   total: number
@@ -63,7 +135,8 @@ function App() {
         brand="Madhav Sharma"
         greeting="Hey, I'm"
         name="Madhav Sharma"
-        count="( 6 projects coming soon )"
+        count="( 2 upcoming · 4 more soon )"
+        projects={helixProjects}
         bio="B.Tech CSE student learning by building, solving problems, and sharing the journey."
         links={[
           { label: "About", href: "#about" },
@@ -210,23 +283,58 @@ function App() {
                 View GitHub <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <article className="project-card">
-              <div className="project-number">01</div>
-              <div className="project-content">
-                <p className="eyebrow">CURRENTLY BUILDING</p>
-                <h3>Foundations in motion</h3>
-                <p>
-                  I’m working on foundational backend applications in Java and Python. More projects will appear here
-                  as they’re ready to share.
-                </p>
-                <div className="tag-list">
-                  <span>Java</span>
-                  <span>Python</span>
-                  <span>Backend</span>
-                </div>
-              </div>
-              <div className="project-arrow" aria-hidden="true">↗</div>
-            </article>
+            <div className="projects-list">
+              {projects.map((project) => (
+                <article className="project-card" key={project.number}>
+                  <div className="project-number">{project.number}</div>
+                  <div className="project-content">
+                    <p className="eyebrow">{project.status}</p>
+                    <h3>
+                      {project.liveUrl ? (
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
+                    </h3>
+                    <p>{project.description}</p>
+                    <div className="tag-list">
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    {(project.liveUrl || project.repoUrl) && (
+                      <div className="project-links">
+                        {project.liveUrl && (
+                          <a className="text-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                            Live preview <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        {project.repoUrl && (
+                          <a className="text-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                            Source code <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  {project.liveUrl || project.repoUrl ? (
+                    <a
+                      className="project-arrow"
+                      href={project.liveUrl ?? project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title}`}
+                    >
+                      ↗
+                    </a>
+                  ) : (
+                    <div className="project-arrow" aria-hidden="true">↗</div>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
